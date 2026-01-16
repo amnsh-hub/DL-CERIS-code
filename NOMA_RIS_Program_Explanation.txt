@@ -1,0 +1,92 @@
+
+PROGRAM EXPLANATION: NOMA_RIS.m
+==================================================
+
+1. PURPOSE
+--------------------------------------------------
+This MATLAB program simulates a wireless communication system that combines
+Non-Orthogonal Multiple Access (NOMA) with a Reconfigurable Intelligent Surface (RIS).
+The main goal is to evaluate system performance (such as achievable rate, SINR,
+or outage behavior) under RIS-assisted signal propagation.
+
+The program demonstrates how RIS phase shifts can enhance signal quality
+and improve NOMA user fairness and spectral efficiency.
+
+--------------------------------------------------
+2. SYSTEM MODEL
+--------------------------------------------------
+The simulated system consists of:
+- A single Base Station (BS)
+- Multiple NOMA users (near and far users)
+- A Reconfigurable Intelligent Surface (RIS) with multiple reflecting elements
+
+Key assumptions:
+- Downlink NOMA transmission
+- Superposition coding at the transmitter
+- Successive Interference Cancellation (SIC) at receivers
+- RIS elements apply adjustable phase shifts to reflected signals
+
+The received signal is modeled as a combination of:
+- Direct BS-to-user links
+- Reflected BS-to-RIS-to-user links
+
+--------------------------------------------------
+3. PARAMETERS
+--------------------------------------------------
+The program defines several system parameters, including:
+- Number of RIS elements
+- Transmit power levels
+- Noise variance
+- Path loss exponents
+- Channel fading coefficients (Rayleigh fading)
+- Power allocation factors for NOMA users
+- Number of Monte Carlo simulation iterations
+
+These parameters allow performance evaluation under different
+channel and system configurations.
+
+--------------------------------------------------
+4. MAIN STEPS
+--------------------------------------------------
+The main execution flow of the program is as follows:
+
+1. Initialization of system parameters
+2. Generation of wireless channels (BS-RIS, RIS-user, BS-user)
+3. Computation of RIS phase shift matrix
+4. Construction of equivalent cascaded channels
+5. NOMA signal generation using power-domain superposition
+6. SINR calculation for near and far users
+7. Application of SIC at the near user
+8. Performance metric computation (rate / outage / SNR)
+9. Repetition over multiple channel realizations
+10. Averaging and result storage
+
+--------------------------------------------------
+5. ALGORITHMS
+--------------------------------------------------
+The core algorithms implemented include:
+
+- Rayleigh fading channel generation
+- RIS phase alignment to maximize received signal power
+- Power-domain NOMA with fixed power allocation
+- Successive Interference Cancellation (SIC)
+- Monte Carlo simulation for statistical averaging
+
+These algorithms collectively demonstrate the benefit of RIS-assisted NOMA
+over conventional transmission schemes.
+
+--------------------------------------------------
+6. OUTPUTS
+--------------------------------------------------
+The program outputs performance metrics such as:
+- Achievable sum rate
+- Individual user rates
+- SINR values
+- Performance curves versus transmit power or RIS size
+
+Results are typically displayed using MATLAB plots and numerical outputs,
+which can be used for comparison and academic analysis.
+
+--------------------------------------------------
+END OF FILE
+==================================================
